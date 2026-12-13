@@ -30,6 +30,7 @@ dbus-broker
 dbus-bin
 dbus-user-session
 dbus-x11
+dconf-cli
 dconf-editor
 dconf-gsettings-backend
 desktop-base
@@ -135,6 +136,7 @@ lm-sensors
 locales
 lsb-release
 luckybackup
+lxmenu-data
 lxrandr
 lxtask
 mailcap
