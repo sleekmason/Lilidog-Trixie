@@ -37,6 +37,10 @@ mod4 + g
 # Picom.
 mod4 + p
 	toggle.picom
+	
+# Plank
+shift + mod4 + p
+	toggle.plank	
 
 # jgmenu.
 mod4 + j
