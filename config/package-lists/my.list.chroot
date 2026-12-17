@@ -214,6 +214,7 @@ syslinux-common
 systemd-resolved
 tasksel
 telnet
+timeshift
 tint2
 #tlp
 thunar

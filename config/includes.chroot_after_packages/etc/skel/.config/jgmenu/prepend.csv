@@ -56,6 +56,7 @@ Lucky Backup,       luckybackup,                      luckybackup
 QBittorrent,        qbittorrent,                      qbittorrent
 Screenshot,         xfce4-screenshooter,              org.xfce.screenshooter
 Synaptic,           gksudo synaptic,                  synaptic
+Timeshift,          timeshift-launcher,               timeshift
 Upgrade Options,    update-options,                   system-software-update
 USBImager,          /usr/local/bin/usbimager,         usbimager
 Wallpaper Maker,    wallpaper-maker,                  applications-graphics
