@@ -18,7 +18,6 @@ Restart, openbox --restart; conkyrestart, emblem-synchronizing
 Exit,               ld-logout,                 application-exit
 
 ^tag(quickgrab)
-Recent Files,^pipe(jgmenu_run ob --cmd="pipe-recent-files"),folder
 Root Folders,^checkout(rootfiles),folder
 Audacious,          audacious,                         audacious
 Geany,              geany,	                           geany
