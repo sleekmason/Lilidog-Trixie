@@ -30,6 +30,10 @@ mod4 + F3
 mod4 + c
 	conky-toggle
         
+# Icon Menu.
+mod4 + i
+	icon-menu
+
 # Gammy.
 mod4 + g
 	toggle.gammy

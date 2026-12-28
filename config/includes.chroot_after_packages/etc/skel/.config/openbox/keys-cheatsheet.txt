@@ -15,6 +15,7 @@ Editor =             super + e
 File Manager =       super + t
 Gammy =              super + g    
 Hotcorners =         super + z
+Icon Menu =          super + i
 Jgmenu =             super + j
 Logout =             super + x
 Logout-alt =         super + shift + x
