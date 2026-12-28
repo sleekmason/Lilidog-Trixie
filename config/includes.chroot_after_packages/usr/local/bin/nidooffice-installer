@@ -1,0 +1,76 @@
+#!/bin/bash
+echo ""
+read -r -p $'   \033[0;33mNidoOffice Suite Installer\033[0m
+
+   NidoOffice is a local-first desktop office suite for Word (.docx),
+   Excel (.xlsx), PowerPoint (.pptx), PDF (with offline OCR), Markdown,
+   and HTML. Free Standard Edition — no account required, zero telemetry.
+
+   \033[0;34mhttps://office.nido-holdings.com\033[0m
+
+   \033[0;32m-------------------------------------------------------------------
+
+   Please press enter to install NidoOffice.
+
+   -------------------------------------------------------------------\033[0m
+
+   Or, close this terminal window to quit the install.'
+
+if : >/dev/tcp/8.8.8.8/53; then
+    echo ""
+    arch=$(dpkg --print-architecture)
+    case "$arch" in
+        amd64) deb_file="NidoOffice-linux-x64.deb" ;;
+        arm64) deb_file="NidoOffice-linux-arm64.deb" ;;
+        *)
+            echo ""
+            echo "   Unsupported architecture: $arch (requires amd64 or arm64)."
+            echo ""
+            read -n1 -r -p " Press any key to quit this dialog ... "
+            exit 1
+            ;;
+    esac
+
+    base_url="https://github.com/stevedat/nidooffice-releases/releases/latest/download"
+    tmpdir=$(mktemp -d)
+    trap 'rm -rf "$tmpdir"' EXIT
+
+    echo "   Downloading latest NidoOffice ($arch) and SHA256SUMS.txt..."
+    if (cd "$tmpdir" && \
+        curl -fL --progress-bar "${base_url}/${deb_file}" -o "${deb_file}" && \
+        curl -fsSL "${base_url}/SHA256SUMS.txt" -o SHA256SUMS.txt && \
+        sha256sum -c --ignore-missing SHA256SUMS.txt && \
+        sudo apt update && \
+        sudo apt install -y "./${deb_file}"); then
+
+        file="$HOME/.config/jgmenu/prepend.csv"
+        if [[ -f "$file" ]] && grep -q "Quick Grab" "$file"; then
+            sed -i '/^NidoOffice,/d' "$file"
+            sed -i '/Root Folders,^checkout(rootfiles),folder/a NidoOffice,         /opt/NidoOffice/nidooffice,        nidooffice' "$file"
+            killall -q jgmenu || true
+        fi
+
+        echo ""
+        echo $'\033[0;33m-------------------------------------------------------------------'
+        echo ""
+        echo "   All Finished!"
+        echo "   You should find a NidoOffice entry in the Quick Grab and Office menus."
+        echo ""
+        echo "   To uninstall later: sudo apt remove nidooffice"
+        echo $'-------------------------------------------------------------------\033[0m'
+        echo ""
+    else
+        echo ""
+        echo $'   \033[0;31mInstallation failed. Please check the output above and try again.\033[0m'
+        echo ""
+    fi
+else
+    echo ""
+    echo "   -------------------------------------------------------"
+    echo ""
+    echo "   No Internet connection. Please connect and try again."
+    echo ""
+    echo "   -------------------------------------------------------"
+    echo ""
+fi
+read -n1 -r -p " Press any key to quit this dialog ... "

@@ -13,3 +13,4 @@ Libreoffice Impress,     x-terminal-emulator -T 'Libreoffice Impress Installer' 
 Libreoffice Math,        x-terminal-emulator -T 'Libreoffice Math Installer' -e bash -c "libreoffice-math-installer",        applications-office
 Libreoffice Writer,      x-terminal-emulator -T 'Libreoffice Writer Installer' -e bash -c "libreoffice-writer-installer",    applications-office
 Libreoffice Full Suite,  x-terminal-emulator -T 'Libreoffice Installer' -e bash -c "libreoffice-installer",                  applications-office
+NidoOffice Suite,        x-terminal-emulator -T 'NidoOffice Installer' -e bash -c "nidooffice-installer",                    applications-office
