@@ -27,6 +27,7 @@ declare -A FRIENDLY_NAMES=(
   ["rofi -show drun"]="Rofi Apps"
   ["xdmenu"]="Dmenu"
   ["jgmenu_run"]="jgmenu"
+  ["icon-menu"]="Icon Menu"
 
   ["ld-themes"]="Auto Themes"
   ["light-dark-toggle"]="Light/Dark Theme Toggle"
